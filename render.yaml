@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: korean-tengwar
+    runtime: static
+    buildCommand: echo "static site"
+    staticPublishPath: .
