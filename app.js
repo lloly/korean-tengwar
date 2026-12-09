@@ -56,7 +56,7 @@ $('#pdfb').onclick=async()=>{
     }
     doc.save('tengwar.pdf');
   }catch(e){alert('PDF를 만들지 못했습니다. 글자 수를 줄이거나 크기를 줄여 보세요.');}
-  btn.disabled=false; btn.textContent='PDF 다운로드';
+  btn.disabled=false; btn.textContent='PDF 저장';
 };
 ['#in','#vo','#pl'].forEach(s=>$(s).addEventListener('input',run));
 document.querySelectorAll('input[name=m]').forEach(e=>e.addEventListener('change',run));
@@ -66,3 +66,13 @@ $('#ex').innerHTML=ex.map(w=>{const p=HT.transcribe(w,{mode:'phonetic',place:'po
   const f=r=>svg(layout(r.items,40000));
   return `<tr><td>${w}</td><td>${p.pron}</td><td class="sv">${f(p)}</td><td class="sv">${f(q)}</td></tr>`;}).join('');
 run();
+
+// 테마(낮/밤)
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+function paintTheme(){const d=document.documentElement.dataset.theme==='dark';$('#th').innerHTML=d?SUN:MOON;$('#th').setAttribute('aria-label',d?'낮 모드로':'밤 모드로');}
+$('#th').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('th',t)}catch(e){}paintTheme();};
+paintTheme();
+// 머리글의 탱과르 제목, 목차
+$('#mast').innerHTML=svg(layout(HT.transcribe('한국어 탱과르어 전사기',{mode:'phonetic',place:'pos'}).items,60000));
+$('#toc').innerHTML='<a href="#tool">전사기</a>'+[...document.querySelectorAll('main h2')].map((h,i)=>{h.id=h.id||'s'+i;return `<a href="#${h.id}">${h.dataset.t||h.textContent}</a>`;}).join('');

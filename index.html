@@ -3,51 +3,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>한국어 탱과르어 전사기</title>
 <meta name="description" content="한국어를 탱과르 문자로 바꾸고 SVG·PDF로 저장하는 전사기와, 그 변환 방식의 근거를 설명한 기술 보고서">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('th')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1828;--panel:#16233a;--ink:#d3e2f3;--dim:#8396ad;--glow:#9fdcff;--line:#2a3d59;color-scheme:dark}
+:root{--bg:#f1f3f6;--panel:#fff;--ink:#1a2230;--dim:#5b697d;--line:#d2d9e3;--acc:#244a86;--glyph:#17233a;--glow:none;color-scheme:light}
+:root[data-theme=dark]{--bg:#0b1420;--panel:#121e30;--ink:#d5e1ee;--dim:#8799af;--line:#25384f;--acc:#9fdcff;--glyph:#a9e0ff;--glow:drop-shadow(0 0 6px #4aa8e066);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Gowun Batang',serif;padding:2.5rem 1.2rem 5rem}
-main{max-width:46rem;margin:0 auto}
-h1{font-size:1.7rem;margin:0 0 .3rem}h2{font-size:1.3rem;margin:2.6rem 0 .6rem;border-top:1px solid var(--line);padding-top:1.4rem}h3{font-size:1.05rem;margin:1.6rem 0 .3rem}
-p{margin:.5rem 0}.s,.dim{color:var(--dim)}
-textarea{width:100%;min-height:6.5rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;font:inherit;resize:vertical}
-.opts{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:.9rem 0 1.2rem;color:var(--dim);align-items:center}
-.opts label{cursor:pointer}.opts input{accent-color:var(--glow)}
-select,input[type=number]{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.2rem .4rem;font:inherit}
-#tw{color:var(--glow);filter:drop-shadow(0 0 7px #5fb8ee88);padding:1rem 0;border-top:1px solid var(--line);min-height:5rem}
-#tw svg{width:100%;height:auto;max-height:30rem}
-#pr{color:var(--dim);margin:0 0 1rem}
-.btns{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.4rem 1.1rem;cursor:pointer}
-button:hover,button:focus-visible{border-color:var(--glow);outline:none}button:disabled{opacity:.5}
-table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.95rem}
-th,td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:middle}th{color:var(--dim);font-weight:400}
-.sv svg{height:2.6rem;width:auto;color:var(--glow);display:block}
-.abs{background:var(--panel);border-radius:6px;padding:.8rem 1.1rem;margin:1rem 0}
-ol.ref{padding-left:1.4rem;font-size:.95rem}
-.note{border-left:3px solid var(--line);padding-left:1rem;color:var(--dim)}
-footer{margin-top:3rem;color:var(--dim);font-size:.85rem}
-</style></head><body><main>
-<h1>한국어 탱과르어 전사기</h1>
-<p class="s">한국어를 톨킨의 탱과르 문자로 옮기고, 타투 도안용 PDF·SVG로 저장합니다. 아래에는 변환 방식의 근거를 보고서 형식으로 정리했습니다.</p>
-
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 'Noto Serif KR',serif;transition:background .6s,color .6s}
+.wrap{max-width:62rem;margin:0 auto;padding:1.6rem 1.2rem 5rem;display:grid;grid-template-columns:11rem minmax(0,1fr);gap:0 2.5rem}
+main{grid-column:2;min-width:0}
+#toc{grid-column:1;grid-row:1;position:sticky;top:2rem;align-self:start;font-size:.85rem;line-height:1.5;padding-top:7.5rem}
+#toc a{display:block;color:var(--dim);text-decoration:none;padding:.3rem 0;border-left:2px solid var(--line);padding-left:.8rem}
+#toc a:hover{color:var(--acc);border-color:var(--acc)}
+@media(max-width:860px){.wrap{display:block}#toc{display:none}}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.2rem}
+#mast svg{height:3.4rem;width:auto;color:var(--glyph);filter:var(--glow);display:block;margin-bottom:.2rem}
+h1{font-size:1.45rem;margin:0;font-weight:600;letter-spacing:-.01em}
+#th{padding:.45rem;line-height:0;border-radius:50%;color:var(--dim)}
+#th svg{width:1.3rem;height:1.3rem}
+h2{font-size:1.25rem;margin:3rem 0 .5rem;padding-top:1.5rem;border-top:1px solid var(--line);font-weight:600;scroll-margin-top:1rem}
+h3{font-size:1rem;margin:1.7rem 0 .2rem;font-weight:600}
+p{margin:.5rem 0}.dim{color:var(--dim)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1.2rem 1.3rem;transition:background .6s,border-color .6s}
+textarea{width:100%;min-height:5.5rem;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:.2rem 0 .7rem;font:inherit;font-size:1.1rem;resize:vertical}
+textarea:focus{outline:none;border-color:var(--acc)}
+.opts{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--dim);align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg label{cursor:pointer}.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:.2rem .9rem}
+.seg input:checked+span{background:var(--acc);color:var(--panel)}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:-2px}
+.opts label.ck{cursor:pointer}.opts input[type=checkbox]{accent-color:var(--acc)}
+select,input[type=number]{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.15rem .4rem;font:inherit;font-size:.92rem}
+#tw{color:var(--glyph);filter:var(--glow);padding:1.2rem 0 .6rem;min-height:5rem;transition:color .6s}
+#tw svg{width:100%;height:auto;max-height:28rem}
+#pr{color:var(--dim);font-size:.92rem;margin:0 0 1rem;min-height:1.6em}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.92rem;color:var(--dim)}
+button{font:inherit;font-size:.92rem;background:none;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.3rem 1rem;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}button:disabled{opacity:.5}
+table{border-collapse:collapse;width:100%;margin:.9rem 0;font-size:.9rem;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:.4rem .6rem .4rem 0;text-align:left;vertical-align:middle}th{color:var(--dim);font-weight:400;border-bottom-color:var(--ink)}
+.sv svg{height:2.6rem;width:auto;color:var(--glyph);display:block}
+.abs{border-left:3px solid var(--acc);padding:.1rem 0 .1rem 1.1rem;margin:1rem 0;font-size:.95rem}
+ol.ref{padding-left:1.4rem;font-size:.92rem}ul{padding-left:1.3rem}
+.note{color:var(--dim);font-size:.88rem}
+footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--dim);font-size:.82rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap"><nav id="toc" aria-label="목차"></nav><main>
+<header><div><div id="mast" aria-hidden="true"></div><h1>한국어 탱과르어 전사기</h1></div>
+<button id="th" type="button" aria-label="밤 모드로"></button></header>
+<section id="tool" class="panel">
 <textarea id="in" aria-label="한국어 입력">한국어를 탱과르로 적어 봅니다</textarea>
 <div class="opts">
-<label><input type="radio" name="m" value="phonetic" checked> 발음대로</label>
-<label><input type="radio" name="m" value="orthographic"> 철자대로</label>
-<label><input type="checkbox" id="vo" checked> 모음 사이 평음 유성음화</label>
-<label>계열 배치 <select id="pl"><option value="pos">조음 위치 기준</option><option value="conv">일반 관례(calma=ㄱ)</option></select></label>
+<span class="seg"><label><input type="radio" name="m" value="phonetic" checked><span>발음대로</span></label><label><input type="radio" name="m" value="orthographic"><span>철자대로</span></label></span>
+<label class="ck"><input type="checkbox" id="vo" checked> 유성음화</label>
+<label>계열 <select id="pl"><option value="pos">조음 위치 기준</option><option value="conv">일반 관례</option></select></label>
 </div>
 <div id="tw" aria-live="polite"></div>
 <p id="pr"></p>
 <div class="btns">
-<label>글자 크기 <input id="sz" type="number" value="15" min="6" max="60" style="width:4.5rem"> mm</label>
-<button id="pdfb">PDF 다운로드</button><button id="svgb">SVG 다운로드</button>
+<label>글자 크기 <input id="sz" type="number" value="15" min="6" max="60" style="width:4.2rem"> mm</label>
+<button id="pdfb">PDF 저장</button><button id="svgb">SVG 저장</button>
 </div>
-<p class="dim">PDF는 A4 한 장 기준이며 크기는 글자 한 칸(em)의 높이입니다. 타투에 쓰기 전에는 반드시 탱과르를 아는 사람의 검수를 받으세요(7절).</p>
+</section>
 
-<h2>한국어의 탱과르 전사: 규칙 기반 변환 방식과 그 근거</h2>
+<h2 id="report" data-t="초록">한국어의 탱과르 전사: 규칙 기반 변환 방식과 그 근거</h2>
 <div class="abs"><b>초록.</b> 탱과르에는 한국어용 표준 표기 모드가 없다. 이 보고서는 한글 음절을 자모로 분해하고, 표준 발음법에 따른 음운 변동을 적용한 뒤, 얻은 음소열을 탱과르 글자에 대응시키는 3단계 절차를 제안한다. 철자를 그대로 옮기는 모드와 발음을 옮기는 모드를 함께 제공한다. 자음은 조음 위치와 방법에 따라 탱과르의 계열 구조에 배치하고, 모음은 선행 자음 위에 얹는 모음 부호로 표기한다. 이는 저자의 설계안이며 검증된 정설이 아니다.</div>
 
 <h2>1. 서론</h2>
@@ -123,9 +143,9 @@ footer{margin-top:3rem;color:var(--dim);font-size:.85rem}
 <li>Ho-Min Sohn, 『The Korean Language』 (Cambridge University Press, 1999).</li>
 <li>The Unicode Standard, Hangul Syllable 합성 알고리즘 절.</li>
 </ol>
-<p class="note">참고문헌은 조사 과정에서 참고한 자료의 목록이며, 쪽수와 세부 내용은 이 사이트에서 대조하지 않았습니다.</p>
-<footer>글리프 윤곽은 Tengwar Telcontar 0.08(Johan Winge, GPL v3 및 글꼴 예외 조항)에서 추출한 것입니다. 이 사이트의 소스도 같은 조건으로 공개하는 것을 권합니다.</footer>
-</main>
+<p class="note">쪽수 등 세부 서지 사항은 생략했다.</p>
+<footer>글리프 윤곽: Tengwar Telcontar 0.08 (Johan Winge, GNU GPL v3 및 글꼴 예외 조항)에서 추출.</footer>
+</main></div>
 <script src="atlas.js"></script>
 <script src="core.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
